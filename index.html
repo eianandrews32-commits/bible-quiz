@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bible Quiz</title>
+<meta name="description" content="A Christmas Bible quiz party. Host a game, share the code, and everyone answers the same questions on their own phone. 250 questions with the verse behind every answer.">
+<meta name="theme-color" content="#0b1433">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1433'/%3E%3Cpath d='M32 6l5 19 19 7-19 7-5 19-5-19-19-7 19-7z' fill='%23f4c95d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Frank+Ruhl+Libre:wght@400;500&family=Fredoka:wght@400;500;600;700&family=Lora:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- the night over Bethlehem: stars, the star, the town, and snow on top -->
+<div class="sky" aria-hidden="true">
+  <div class="stars"></div>
+  <svg class="beth-star" viewBox="0 0 200 420">
+    <defs>
+      <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#fff6d6" stop-opacity=".95"/>
+        <stop offset=".35" stop-color="#f4c95d" stop-opacity=".35"/>
+        <stop offset="1" stop-color="#f4c95d" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff3c4" stop-opacity=".85"/>
+        <stop offset="1" stop-color="#fff3c4" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <circle cx="100" cy="100" r="96" fill="url(#glow)"/>
+    <path d="M97 100 L100 415 L103 100 Z" fill="url(#beam)"/>
+    <path d="M100 8 L107 93 L192 100 L107 107 L100 192 L93 107 L8 100 L93 93 Z" fill="#fff6d6"/>
+    <path d="M100 52 L104 96 L148 100 L104 104 L100 148 L96 104 L52 100 L96 96 Z" fill="#fff" transform="rotate(45 100 100)"/>
+  </svg>
+  <svg class="town" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice">
+    <path d="M0 150 Q160 90 330 140 T640 120 T940 135 T1200 110 V260 H0Z" fill="#101b45"/>
+    <g fill="#0a1230">
+      <path d="M300 170h60v-38h-60zM372 170h44v-56h-44zM430 170h70v-30h-70zM512 170h40v-64h-40zM566 170h84v-44h-84zM664 170h50v-70h-50zM726 170h62v-36h-62zM800 170h46v-52h-46zM858 170h70v-28h-70z"/>
+      <path d="M372 114a22 22 0 0 1 44 0zM664 100a25 25 0 0 1 50 0zM512 106l20-22 20 22zM800 118a23 23 0 0 1 46 0z"/>
+    </g>
+    <g fill="#f4c95d">
+      <rect x="318" y="146" width="7" height="10" rx="1"/><rect x="388" y="130" width="6" height="10" rx="3"/>
+      <rect x="456" y="150" width="7" height="9" rx="1"/><rect x="528" y="124" width="6" height="11" rx="3"/>
+      <rect x="590" y="140" width="7" height="10" rx="1"/><rect x="624" y="142" width="7" height="10" rx="1"/>
+      <rect x="684" y="118" width="7" height="12" rx="3"/><rect x="752" y="148" width="7" height="10" rx="1"/>
+      <rect x="818" y="134" width="6" height="10" rx="3"/><rect x="884" y="152" width="7" height="9" rx="1"/>
+    </g>
+    <path d="M0 196 Q200 150 420 182 T820 172 T1200 160 V260 H0Z" fill="#dfe8fb"/>
+    <path d="M0 222 Q260 186 560 214 T1200 196 V260 H0Z" fill="#f7f3e8"/>
+  </svg>
+</div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <button id="btn-leave" class="btn ghost small" type="button" hidden>Back</button>
+  <span id="brand" class="brand" hidden>Bible Quiz</span>
+  <span class="spacer"></span>
+  <button id="btn-how" class="btn ghost small" type="button">How to play</button>
+  <button id="btn-settings" class="btn ghost small" type="button">Settings</button>
+</header>
+
+<main id="app"></main>
+
+<div id="net-banner" class="net-banner" role="status" hidden></div>
+<div id="modal-root"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="color:#fff;padding:24px;text-align:center">Bible Quiz needs JavaScript turned on.</p></noscript>
+
+<!-- party connection library (MQTT over WebSocket); solo play works without it -->
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/verses.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/net.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
